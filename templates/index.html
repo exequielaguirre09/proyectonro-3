@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de estudiantes{% endblock %}
+
+{% block content %}
+<nav class="navbar" style="margin-bottom: 20px;">
+    <a class="btn" href="{{ url_for('index') }}">Inicio</a> | 
+    <a class="btn" href="{{ url_for('agregar') }}">Agregar estudiante</a> | 
+    <a class="btn" href="{{ url_for('about') }}">Acerca de</a>
+</nav>
+
+<h1>Sistema de Gestión de Estudiantes</h1>
+<p class="subtitle">CRUD con Flask + PostgreSQL</p>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" style="padding: 10px; margin-bottom: 15px; border-radius: 4px; background-color: #d4edda; color: #155724;">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form class="search" action="{{ url_for('buscar') }}" method="POST" style="display: flex; gap: 10px; align-items: center; margin-bottom: 20px;">
+    <input type="text" name="buscar" placeholder="Buscar por DNI, apellido o carrera" value="{{ busqueda or '' }}">
+    
+    <select name="ordenar" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+        <option value="apellido" {% if ordenactual == 'apellido' %}selected{% endif %}>Ordenar por: Apellido</option>
+        <option value="carrera" {% if ordenactual == 'carrera' %}selected{% endif %}>Ordenar por: Carrera</option>
+        <option value="fecha" {% if ordenactual == 'fecha' %}selected{% endif %}>Ordenar por: Fecha</option>
+    </select>
+
+    <button type="submit">Buscar</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>DNI</th>
+            <th>Apellido</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Carrera</th>
+            <th>Teléfono</th>
+            <th>Edad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.id }}</td>
+            <td>{{ estudiante.dni }}</td>
+            <td>{{ estudiante.apellido }}</td>
+            <td>{{ estudiante.nombre }}</td>
+            <td>{{ estudiante.email }}</td>
+            <td>{{ estudiante.carrera }}</td>
+            <td>{{ estudiante.telefono or '-' }}</td>
+            <td>{{ estudiante.edad or '-' }}</td>
+            <td>
+                <a class="link edit" href="{{ url_for('editar', id=estudiante.id) }}">Editar</a>
+                <a class="link delete" href="{{ url_for('eliminar', id=estudiante.id) }}" onclick="return confirm('¿Seguro que desea eliminar este estudiante?')">Eliminar</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="9" class="empty">No hay estudiantes cargados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

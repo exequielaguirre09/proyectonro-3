@@ -1,0 +1,130 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef3f7;
+    margin: 0;
+    color: #000000;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 35px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgb(212, 23, 23);
+}
+
+h1 {
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    color: #b604b6;
+    margin-top: 0;
+}
+
+/* Cambiamos .actions por .navbar para darle margen al menú nuevo */
+.navbar, .search {  
+    margin: 18px 0;
+}
+
+.btn, button {
+    display: inline-block;
+    background: #ee1818;
+    color: white;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #000000;
+}
+
+.search input {
+    width: 320px;
+    padding: 10px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ff0202;
+    text-align: left;
+}
+
+th {
+    background: #000000;
+    color: white;
+}
+
+tr:hover {
+    background: #ff0000;
+}
+
+.link {
+    margin-right: 7px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.edit {
+    color: #ff1818;
+}
+
+.delete {
+    color: #000000;
+}
+
+.form-card {
+    max-width: 450px;
+}
+
+.form-card label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+}
+
+.form-card button {
+    margin-top: 18px;
+}
+
+.alert {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.empty {
+    text-align: center;
+    color: #6a0285;
+}

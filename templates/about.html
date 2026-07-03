@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Acerca de{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width: 600px; margin: 20px auto; padding: 20px;">
+    <h1>Acerca de este Sistema</h1>
+    <hr style="margin-bottom: 20px; border: 0; border-top: 1px solid #ccc;">
+    
+    <p><strong>Proyecto:</strong> Sistema de Gestión de Estudiantes (CRUD)</p>
+    <p><strong>Descripción:</strong> Permite administrar el listado general del alumnado, pudiendo registrar, ver, editar y eliminar estudiantes.</p>
+    <p><strong>Desarrollado para:</strong> Trabajo Práctico Obligatorio</p>
+    
+    <p><strong>Estudiante:</strong> Exequiel Aguirre </p>
+    <br>
+    
+    <h3>Tecnologías Utilizadas:</h3>
+    <ul>
+        <li><strong>Backend:</strong> Python + Flask</li>
+        <li><strong>Base de Datos:</strong> PostgreSQL</li>
+        <li><strong>Conector:</strong> Psycopg2</li>
+        <li><strong>Frontend:</strong> HTML5 + CSS3 (Templates Jinja2)</li>
+    </ul>
+    <br>
+    <a class="btn" href="{{ url_for('index') }}">Volver al Inicio</a>
+</div>
+{% endblock %}
